@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core'
 import { Observable } from 'rxjs'
 import { StorageService } from '../../../auth/components/services/storage/storage.service'
 
-const BASIC_URL = 'http://localhost:8080'
+const BASIC_URL = ''
 
 @Injectable({
   providedIn: 'root'

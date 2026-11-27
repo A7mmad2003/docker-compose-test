@@ -17,8 +17,6 @@ services:
       MYSQL_USERNAME: root
       MYSQL_PASSWORD: root123
       JWT_KEY: bG9jYWwtZGV2LW9ubHktand0LXNlY3JldC1rZXktZG8tbm90LXVzZS1pbi1wcm9kdWN0aW9uISE=
-    ports:
-      - "8080:8080"
     depends_on:
       - mysql
     restart: unless-stopped
