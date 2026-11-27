@@ -1,0 +1,35 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: car_rental_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  backend:
+    image: a7mad2003/car-rental-backend:latest
+    build: ./car-rental-spring
+    environment:
+      MYSQL_URL: jdbc:mysql://mysql:3306/car_rental_db
+      MYSQL_USERNAME: root
+      MYSQL_PASSWORD: root123
+      JWT_KEY: bG9jYWwtZGV2LW9ubHktand0LXNlY3JldC1rZXktZG8tbm90LXVzZS1pbi1wcm9kdWN0aW9uISE=
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+    restart: unless-stopped
+
+  frontend:
+    image: a7mad2003/car-rental-frontend:latest
+    build: ./car-rental-angular
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:
