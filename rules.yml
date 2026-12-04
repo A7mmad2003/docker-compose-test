@@ -1,0 +1,16 @@
+groups:
+  - name: car-rental
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.job }} is unreachable (scrape failing for 1m)"
+
+      - alert: ContainerHighMemory
+        expr: container_memory_usage_bytes{container_label_com_docker_compose_service=~"mysql|backend|frontend"} > 800e6
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.container_label_com_docker_compose_service }} uses > 800 MB"
