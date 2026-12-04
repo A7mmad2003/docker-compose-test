@@ -55,6 +55,12 @@ pipeline {
                 sh 'docker compose up -d'
             }
         }
+        
+        stage('Monitoring') {
+            steps {
+                sh 'docker compose -f monitoring/docker-compose.monitoring.yml up -d'
+            }
+        }
     }
 
     post {
