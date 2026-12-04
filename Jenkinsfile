@@ -10,12 +10,6 @@ pipeline {
     }
 
     stages {
-        stage('Checkout SCM') {
-            steps {
-                checkout scm
-            }
-        }
-
         stage('Maven Build') {
             steps {
                 dir('car-rental-spring') {
