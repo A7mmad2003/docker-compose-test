@@ -1,7 +1,7 @@
 global:
   smtp_smarthost: 'smtp.gmail.com:587'
-  smtp_from: 'your.gmail@gmail.com'
-  smtp_auth_username: 'your.gmail@gmail.com'
+  smtp_from: 'evergamer993@gmail.com'
+  smtp_auth_username: 'evergamer993@gmail.com'
   smtp_auth_password_file: /etc/alertmanager/secrets/smtp_password
   smtp_require_tls: true
 
@@ -15,5 +15,5 @@ route:
 receivers:
   - name: 'email'
     email_configs:
-      - to: 'destination@example.com'   # where you want the alert mail
+      - to: 'evergamer993@gmail.com'
         send_resolved: true

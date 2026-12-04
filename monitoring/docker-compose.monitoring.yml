@@ -25,6 +25,7 @@ services:
     volumes:
       - ../prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
+      - ../rules.yml:/etc/prometheus/rules.yml:ro
 
   grafana:
     image: grafana/grafana:latest
@@ -33,6 +34,15 @@ services:
       - "3000:3000"
     volumes:
       - grafana-data:/var/lib/grafana
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    restart: unless-stopped
+    ports:
+      - "9093:9093"
+    volumes:
+      - ../alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - /var/lib/jenkins-secrets/smtp_password:/etc/alertmanager/secrets/smtp_password:ro
 
 networks:
   default:
