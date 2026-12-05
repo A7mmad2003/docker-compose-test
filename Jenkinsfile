@@ -10,7 +10,7 @@ pipeline {
     }
 
     stages {
-        stage('Maven Build') {
+        stage('Maven Build ') {
             steps {
                 dir('car-rental-spring') {
                     sh 'mvn -B clean package -DskipTests'
